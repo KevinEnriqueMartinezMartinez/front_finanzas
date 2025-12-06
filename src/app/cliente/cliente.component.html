@@ -1,0 +1,45 @@
+<div class="container mt-4">
+    <div class="form-group" *ngIf="crud_operation.is_visible">
+        <label>Nombre:</label>
+        <input type="text" class="form-control" [(ngModel)]="current_client.nombre" >
+        <label>Apellido:</label>
+        <input type="text" class="form-control" [(ngModel)]="current_client.apellido">
+        <label>Nacimiento:</label>
+        <input type="date" class="form-control" [(ngModel)]="current_client.nacimiento">
+        <label>Edad:</label>
+        <input type="number" class="form-control" [(ngModel)]="current_client.edad">
+        <button class="btn btn-primary mt-4" (click)="save()">Guardar</button>
+        <button class="btn btn-danger mt-4" (click)="crud_operation.is_visible=false" style="margin-left: 2px;">Cancelar</button>
+        
+    </div>
+    <div class="panel-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Nacimiento</th>
+                    <th>Edad</th>
+                    <th>
+                        Acciones
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let row of data">
+                    <td>{{ row.nombre }}</td>
+                    <td>{{ row.apellido }}</td>
+                    <td>{{ row.nacimiento }}</td>
+                    <td>{{ row.edad }}</td>
+                    <td>
+                        <button class="btn btn-success" (click)="new()">Nuevo Registro</button>
+                        <button class="btn btn-danger" (click)="delete(row)"  style="margin-left: 5px;">Eliminar</button>
+                        <button class="btn btn-warning" (click)="edit(row)"  style="margin-left: 5px;">Editar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
